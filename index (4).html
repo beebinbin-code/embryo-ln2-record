@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แบบบันทึกการวัดระดับไนโตรเจนเหลว (LN2 Level Record)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #475569;
+      --brand: #0f4c81;
+      --brand-hover: #0a365c;
+      --brand-light: #e0f2fe;
+      --brand-ink: #ffffff;
+      --accent: #0284c7;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-ink: #991b1b;
+      --danger-border: #fca5a5;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
+      --font: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header & Navigation */
+    .app-header {
+      background: var(--brand);
+      color: var(--brand-ink);
+      padding: 16px 24px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      opacity: 0.88;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: var(--brand);
+      border-color: #ffffff;
+    }
+
+    .nav-tab:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* Grid & Cards */
+    .form-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .form-layout {
+        grid-template-columns: 1.35fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-desc {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="datetime-local"],
+    input[type="month"],
+    select,
+    textarea {
+      font: inherit;
+      font-size: 15px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    /* Quick-select chips for Tank ID */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .chip-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--brand);
+      background: var(--brand-light);
+    }
+
+    .chip-btn.active {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+
+    /* Segmented Toggle */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .seg-option {
+      position: relative;
+    }
+
+    .seg-option input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .seg-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .seg-option input:checked + .seg-label {
+      background: var(--brand-light);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .seg-option input:checked + .seg-label.danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-ink);
+      color: var(--danger-ink);
+    }
+
+    .seg-option input:focus-visible + .seg-label {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Inline Alerts & Badges */
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .status-ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .status-warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
+    .status-danger {
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      border: 1px solid var(--danger-border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger-ink); }
+
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover { background: var(--brand-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover { background: var(--surface-alt); }
+
+    .btn-sm {
+      font-size: 13px;
+      padding: 6px 12px;
+    }
+
+    /* SOP Sidebar */
+    .sop-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .sop-list li strong {
+      color: var(--brand);
+    }
+
+    /* QR Code Section */
+    .qr-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .qr-layout {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .qr-sticker {
+      border: 2px dashed var(--brand);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      background: #ffffff;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .qr-sticker-header {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .qr-tank-name {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 16px;
+    }
+
+    .qr-box {
+      display: inline-flex;
+      padding: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .qr-box svg,
+    .qr-box img {
+      display: block;
+      width: 196px;
+      height: 196px;
+    }
+
+    .qr-url-preview {
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+      background: var(--surface-alt);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      margin-bottom: 16px;
+    }
+
+    /* 1-Page Monthly Summary Document */
+    .report-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .report-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .a4-sheet {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+      max-width: 100%;
+    }
+
+    .doc-header {
+      text-align: center;
+      border-bottom: 2px solid var(--brand);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .doc-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .doc-subtitle {
+      margin: 2px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .doc-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 16px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      background: var(--surface-alt);
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: #ffffff;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 760px;
+    }
+
+    thead th {
+      background: var(--brand);
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 10px;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 9px 10px;
+      border-top: 1px solid var(--border-light);
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--surface-alt);
+    }
+
+    tbody tr:hover {
+      background: #eff6ff;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .delete-row-btn {
+      font: inherit;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--danger-ink);
+      cursor: pointer;
+    }
+
+    .delete-row-btn:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .doc-footer {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      font-size: 14px;
+    }
+
+    @media (min-width: 700px) {
+      .doc-footer {
+        grid-template-columns: 1.4fr 1fr;
+      }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    .empty-state-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+
+    .empty-state-desc {
+      margin: 0 0 16px;
+      font-size: 14px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">ระบบบันทึกการวัดระดับไนโตรเจนเหลว (LN2)</h1>
+        <p class="brand-subtitle">ถังเก็บตัวอ่อนแช่แข็ง | มาตรฐานอุณหภูมิ -196 °C (เกณฑ์ขั้นต่ำ ≥ 14 นิ้ว)</p>
+      </div>
+      <nav class="nav-tabs" aria-label="เมนูหลัก">
+        <button type="button" class="nav-tab active" data-tab="form">กรอกข้อมูล</button>
+        <button type="button" class="nav-tab" data-tab="qr">QR Code ประจำถัง</button>
+        <button type="button" class="nav-tab" data-tab="report">สรุปประจำเดือน (1 หน้า)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: DATA ENTRY FORM -->
+    <section id="view-form" class="view-panel active" aria-labelledby="form-heading">
+      <div class="form-layout">
+        <div class="card">
+          <h2 id="form-heading" class="card-title">บันทึกผลการตรวจวัดระดับไนโตรเจนเหลว</h2>
+          <p class="card-desc">กรอกข้อมูลหลังการตรวจวัดด้วยไม้วัดระดับ (Dipstick) อย่างน้อยสัปดาห์ละ 3 ครั้ง</p>
+
+          <div id="scanned-banner" class="status-banner status-ok hidden" style="margin-bottom: 16px;">
+            <span>เปิดฟอร์มจากการสแกน QR Code สำหรับ <strong id="scanned-tank-label"></strong></span>
+          </div>
+
+          <form id="ln2-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label class="field-label" for="tank-id">หมายเลขถัง (Tank ID) *</label>
+                <div class="chip-group" id="tank-chips">
+                  <button type="button" class="chip-btn active" data-tank="Tank 01">Tank 01</button>
+                  <button type="button" class="chip-btn" data-tank="Tank 02">Tank 02</button>
+                  <button type="button" class="chip-btn" data-tank="Tank 03">Tank 03</button>
+                  <button type="button" class="chip-btn" data-tank="Spare Tank">Spare Tank</button>
+                </div>
+                <input type="text" id="tank-id" value="Tank 01" placeholder="ระบุหมายเลขถัง เช่น Tank 01" required>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="field">
+                  <label class="field-label" for="measure-dt">วันที่ / เวลา *</label>
+                  <input type="datetime-local" id="measure-dt" required>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="min-threshold">เกณฑ์ขั้นต่ำ (นิ้ว) *</label>
+                  <input type="number" id="min-threshold" value="14" min="0.5" step="0.5" required>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="field">
+                  <label class="field-label" for="measured-level">ระดับที่วัดได้ (นิ้ว) *</label>
+                  <input type="number" id="measured-level" min="0" max="100" step="0.5" placeholder="เช่น 10" required>
+                  <span class="field-hint">อ่านค่าจากคราบน้ำแข็ง (Frost line) บนไม้วัด</span>
+                </div>
+                <div class="field">
+                  <span class="field-label">การประเมินระดับเบื้องต้น</span>
+                  <div id="level-eval-box" class="status-banner status-ok" style="padding: 10px 12px;">
+                    รอระบุค่าระดับที่วัดได้
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label">การเติมไนโตรเจนเหลว (LN2) *</span>
+                <div class="segmented">
+                  <label class="seg-option">
+                    <input type="radio" name="refill-status" value="ไม่เติม" checked>
+                    <span class="seg-label">ไม่เติม</span>
+                  </label>
+                  <label class="seg-option">
+                    <input type="radio" name="refill-status" value="เติม">
+                    <span class="seg-label">เติม LN2</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="after-refill-field" class="field hidden">
+                <label class="field-label" for="after-refill-level">ระดับหลังเติม (นิ้ว) *</label>
+                <input type="number" id="after-refill-level" min="0" max="100" step="0.5" placeholder="วัดซ้ำหลังเติม เช่น 12">
+              </div>
+
+              <div class="field">
+                <span class="field-label">สภาพถังภายนอก *</span>
+                <div class="segmented">
+                  <label class="seg-option">
+                    <input type="radio" name="tank-condition" value="ปกติ" checked>
+                    <span class="seg-label">ปกติ</span>
+                  </label>
+                  <label class="seg-option">
+                    <input type="radio" name="tank-condition" value="ผิดปกติ">
+                    <span class="seg-label danger">ผิดปกติ (มีหยดน้ำ/น้ำแข็งเกาะ)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="abnormal-alert" class="status-banner status-danger hidden">
+                <div>
+                  <strong>คำเตือนด้านความปลอดภัย:</strong> พบหยดน้ำหรือน้ำแข็งเกาะภายนอกถัง อาจเกิดจากสุญญากาศเสื่อมสภาพ ให้เตรียมย้ายตัวอย่างไปยังถังสำรอง (Spare tank) โดยให้ตัวอ่อนจมใต้ LN2 ตลอดเวลาและมีเจ้าหน้าที่ร่วมตรวจสอบ (Witness)
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="inspector-name">ผู้ตรวจสอบ (ลงชื่อ) *</label>
+                <input type="text" id="inspector-name" placeholder="ระบุชื่อ-นามสกุล หรือชื่อย่อผู้ตรวจสอบ" required>
+              </div>
+
+              <div id="form-error" class="status-banner status-danger hidden"></div>
+              <div id="form-success" class="status-banner status-ok hidden"></div>
+
+              <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px;">
+                <button type="submit" class="btn btn-primary">บันทึกข้อมูล</button>
+                <button type="button" id="view-report-shortcut" class="btn btn-secondary">ดูตารางสรุปประจำเดือน</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h2 class="card-title">ขั้นตอนปฏิบัติงานมาตรฐาน (SOP)</h2>
+          <p class="card-desc">ข้อควรปฏิบัติและเกณฑ์ความปลอดภัยก่อน-หลังเปิดถัง</p>
+          <ol class="sop-list">
+            <li><strong>อุปกรณ์ป้องกัน (PPE):</strong> สวมถุงมือกันความเย็นแบบหลวม กระบังหน้าหรือแว่นตานิรภัย และเสื้อกาวน์แขนยาวทุกครั้งก่อนเปิดถัง</li>
+            <li><strong>ระบบระบายอากาศ:</strong> ตรวจสอบเครื่องวัดออกซิเจน (Oxygen monitor) และเปิดระบบระบายอากาศให้ทำงานปกติ</li>
+            <li><strong>การวัดระดับ:</strong> ใช้ไม้วัด (Dipstick) ที่สะอาดและแห้งสนิท จุ่มลงแนวตรงแตะก้นถัง ค้างไว้ 5–10 วินาทีจนเสียงเดือดสงบ แล้วอ่านค่าจากคราบน้ำแข็ง (Frost line)</li>
+            <li><strong>เกณฑ์มาตรฐาน:</strong> รักษาระดับไม่ให้ต่ำกว่า <strong>14 นิ้ว</strong> (หรือท่วมก้านเก็บตัวอย่าง) เพื่อคงอุณหภูมิ <strong>-196 °C</strong></li>
+            <li><strong>ห้ามสัมผัสโดยตรง:</strong> ห้ามใช้มือเปล่าสัมผัสก้านเก็บตัวอ่อนหรือไนโตรเจนเหลวโดยเด็ดขาด</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: QR CODE GENERATOR -->
+    <section id="view-qr" class="view-panel" aria-labelledby="qr-heading">
+      <div class="qr-layout">
+        <div class="card">
+          <h2 id="qr-heading" class="card-title">สร้าง QR Code ประจำถัง</h2>
+          <p class="card-desc">สร้างป้าย QR Code สำหรับติดหน้าถังเก็บตัวอ่อน เมื่อสแกนด้วยมือถือจะเปิดหน้ากรอกข้อมูลของถังนั้นทันที</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="qr-tank-select">เลือกหรือระบุหมายเลขถัง</label>
+              <input type="text" id="qr-tank-select" value="Tank 01" placeholder="เช่น Tank 01">
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="qr-base-url">URL ของเว็บแอปพลิเคชัน</label>
+              <input type="text" id="qr-base-url" placeholder="https://...">
+              <span class="field-hint">เมื่อดาวน์โหลดไฟล์ไปวางบนเซิร์ฟเวอร์หรือใช้งานจริง ให้ใส่ลิงก์เว็บของหน่วยงานเพื่อให้สแกนจากมือถือได้</span>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="simulate-scan-btn" class="btn btn-primary">จำลองการสแกน (เปิดฟอร์มถังนี้)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--surface-alt);">
+          <div class="qr-sticker">
+            <div class="qr-sticker-header">LN2 Storage Tank Check</div>
+            <h3 class="qr-tank-name" id="sticker-tank-title">Tank 01</h3>
+            <div class="qr-box" id="qr-output" aria-label="QR Code สำหรับสแกนกรอกข้อมูล"></div>
+            <p style="margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--ink);">
+              สแกน QR Code เพื่อกรอกระดับไนโตรเจนเหลว
+            </p>
+            <div class="qr-url-preview" id="qr-url-text"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 1-PAGE MONTHLY SUMMARY REPORT -->
+    <section id="view-report" class="view-panel" aria-labelledby="report-heading">
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="report-toolbar">
+          <div>
+            <h2 id="report-heading" class="card-title">สรุปแบบบันทึกประจำเดือน (เอกสาร 1 หน้า)</h2>
+            <p class="card-desc" style="margin-bottom: 0;">รวบรวมข้อมูลการตรวจวัดตลอดทั้งเดือนในรูปแบบตารางมาตรฐาน</p>
+          </div>
+          <div class="report-filters">
+            <div class="field" style="min-width: 170px;">
+              <label class="field-label" for="report-month">เดือน / ปี</label>
+              <input type="month" id="report-month">
+            </div>
+            <div class="field" style="min-width: 220px;">
+              <label class="field-label" for="lab-name-input">หน่วยงาน / ห้องปฏิบัติการ</label>
+              <input type="text" id="lab-name-input" placeholder="ระบุชื่อห้องปฏิบัติการ">
+            </div>
+            <button type="button" id="copy-summary-btn" class="btn btn-secondary">คัดลอกข้อความสรุป</button>
+          </div>
+        </div>
+        <div id="copy-feedback" class="status-banner status-ok hidden"></div>
+      </div>
+
+      <article class="a4-sheet" id="a4-report">
+        <header class="doc-header">
+          <h2 class="doc-title">แบบบันทึกการวัดระดับไนโตรเจนเหลวในถังเก็บตัวอ่อนแช่แข็ง</h2>
+          <p class="doc-subtitle">Liquid Nitrogen Level Measurement Record Form</p>
+        </header>
+
+        <div class="doc-meta-grid">
+          <div><strong>หน่วยงาน / ห้องปฏิบัติการ:</strong> <span id="doc-lab-name">................................................</span></div>
+          <div><strong>ประจำเดือน / ปี:</strong> <span id="doc-month-label">-</span></div>
+          <div><strong>เกณฑ์มาตรฐานขั้นต่ำ:</strong> ≥ 14 นิ้ว (หรือท่วมระดับก้านเก็บตัวอย่าง)</div>
+          <div><strong>ความถี่ในการตรวจวัด:</strong> อย่างน้อยสัปดาห์ละ 3 ครั้ง</div>
+        </div>
+
+        <div class="summary-strip">
+          <div class="stat-box">
+            <div class="stat-label">จำนวนครั้งที่ตรวจวัด</div>
+            <div class="stat-value" id="stat-total">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">จำนวนครั้งที่เติม LN2</div>
+            <div class="stat-value" id="stat-refills">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">ระดับต่ำกว่าเกณฑ์</div>
+            <div class="stat-value" id="stat-below">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">พบสภาพถังผิดปกติ</div>
+            <div class="stat-value" id="stat-abnormal">0</div>
+          </div>
+        </div>
+
+        <div id="report-empty" class="empty-state">
+          <p class="empty-state-title">ยังไม่มีข้อมูลการตรวจวัดในเดือนที่เลือก</p>
+          <p class="empty-state-desc">กรุณาสแกน QR Code หรือไปที่หน้า "กรอกข้อมูล" เพื่อบันทึกผลการวัดระดับไนโตรเจนเหลว</p>
+          <button type="button" id="go-to-form-btn" class="btn btn-primary btn-sm">ไปหน้ากรอกข้อมูล</button>
+        </div>
+
+        <div id="report-table-wrap" class="table-wrap hidden">
+          <table>
+            <thead>
+              <tr>
+                <th class="center">ลำดับ</th>
+                <th>วันที่ / เวลา</th>
+                <th>หมายเลขถัง (Tank ID)</th>
+                <th class="num">ระดับที่วัดได้ (นิ้ว)</th>
+                <th class="center">เกณฑ์ขั้นต่ำ (นิ้ว)</th>
+                <th class="center">การเติม LN2</th>
+                <th class="num">ระดับหลังเติม (นิ้ว)</th>
+                <th class="center">สภาพถังภายนอก</th>
+                <th>ผู้ตรวจสอบ (ลงชื่อ)</th>
+                <th class="center">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="report-tbody"></tbody>
+          </table>
+        </div>
+
+        <footer class="doc-footer">
+          <div class="field">
+            <label class="field-label" for="report-notes">หมายเหตุ / บันทึกเพิ่มเติม</label>
+            <textarea id="report-notes" rows="2" placeholder="ระบุรายละเอียดเพิ่มเติมเมื่อพบความผิดปกติ หรือการบำรุงรักษาถัง..."></textarea>
+          </div>
+          <div class="field">
+            <label class="field-label" for="reviewer-name">ผู้ทวนสอบ (หัวหน้าห้องปฏิบัติการ)</label>
+            <input type="text" id="reviewer-name" placeholder="ลงชื่อผู้ทวนสอบประจำเดือน">
+          </div>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ln2_level_records_v1';
+      let records = [];
+
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) records = parsed;
+          }
+        } catch (e) {
+          // Fallback to in-memory state if storage is unavailable
+        }
+      }
+
+      function saveRecords() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        } catch (e) {
+          // Best-effort persistence
+        }
+      }
+
+      // Navigation tabs
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const panels = {
+        form: document.getElementById('view-form'),
+        qr: document.getElementById('view-qr'),
+        report: document.getElementById('view-report')
+      };
+
+      function switchTab(tabName) {
+        navTabs.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+        Object.keys(panels).forEach(key => {
+          panels[key].classList.toggle('active', key === tabName);
+        });
+        if (tabName === 'report') renderReport();
+        if (tabName === 'qr') renderQRCode();
+      }
+
+      navTabs.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('view-report-shortcut').addEventListener('click', () => switchTab('report'));
+      document.getElementById('go-to-form-btn').addEventListener('click', () => switchTab('form'));
+
+      // Date/Time defaults
+      function getLocalDateTimeValue() {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      }
+
+      function getCurrentMonthValue() {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        return `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
+      }
+
+      const measureDtInput = document.getElementById('measure-dt');
+      const reportMonthInput = document.getElementById('report-month');
+      measureDtInput.value = getLocalDateTimeValue();
+      reportMonthInput.value = getCurrentMonthValue();
+
+      // Tank ID chips & input
+      const tankInput = document.getElementById('tank-id');
+      const tankChips = document.querySelectorAll('#tank-chips .chip-btn');
+
+      function setTankValue(val) {
+        tankInput.value = val;
+        tankChips.forEach(chip => {
+          chip.classList.toggle('active', chip.dataset.tank === val);
+        });
+      }
+
+      tankChips.forEach(chip => {
+        chip.addEventListener('click', () => setTankValue(chip.dataset.tank));
+      });
+
+      tankInput.addEventListener('input', () => {
+        const val = tankInput.value.trim();
+        tankChips.forEach(chip => {
+          chip.classList.toggle('active', chip.dataset.tank === val);
+        });
+      });
+
+      // Live evaluation of measured level
+      const measuredInput = document.getElementById('measured-level');
+      const thresholdInput = document.getElementById('min-threshold');
+      const levelEvalBox = document.getElementById('level-eval-box');
+
+      function updateLevelEval() {
+        const val = parseFloat(measuredInput.value);
+        const minVal = parseFloat(thresholdInput.value) || 14;
+        if (isNaN(val)) {
+          levelEvalBox.className = 'status-banner status-ok';
+          levelEvalBox.textContent = 'รอระบุค่าระดับที่วัดได้';
+          return;
+        }
+        if (val < minVal) {
+          levelEvalBox.className = 'status-banner status-danger';
+          levelEvalBox.textContent = `ต่ำกว่าเกณฑ์ (${val} < ${minVal} นิ้ว) — ต้องเติม LN2 ทันที`;
+        } else {
+          levelEvalBox.className = 'status-banner status-ok';
+          levelEvalBox.textContent = `ระดับปกติ (${val} ≥ ${minVal} นิ้ว)`;
+        }
+      }
+
+      measuredInput.addEventListener('input', updateLevelEval);
+      thresholdInput.addEventListener('input', updateLevelEval);
+
+      // Refill status toggle
+      const refillRadios = document.querySelectorAll('input[name="refill-status"]');
+      const afterRefillField = document.getElementById('after-refill-field');
+      const afterRefillInput = document.getElementById('after-refill-level');
+
+      refillRadios.forEach(r => {
+        r.addEventListener('change', () => {
+          const isRefill = document.querySelector('input[name="refill-status"]:checked').value === 'เติม';
+          afterRefillField.classList.toggle('hidden', !isRefill);
+          if (!isRefill) afterRefillInput.value = '';
+        });
+      });
+
+      // Tank external condition toggle
+      const conditionRadios = document.querySelectorAll('input[name="tank-condition"]');
+      const abnormalAlert = document.getElementById('abnormal-alert');
+
+      conditionRadios.forEach(r => {
+        r.addEventListener('change', () => {
+          const isAbnormal = document.querySelector('input[name="tank-condition"]:checked').value === 'ผิดปกติ';
+          abnormalAlert.classList.toggle('hidden', !isAbnormal);
+        });
+      });
+
+      // Form Submission
+      const form = document.getElementById('ln2-form');
+      const formError = document.getElementById('form-error');
+      const formSuccess = document.getElementById('form-success');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formError.classList.add('hidden');
+        formSuccess.classList.add('hidden');
+
+        const tankId = tankInput.value.trim();
+        const datetime = measureDtInput.value;
+        const threshold = parseFloat(thresholdInput.value);
+        const measured = parseFloat(measuredInput.value);
+        const refill = document.querySelector('input[name="refill-status"]:checked').value;
+        const afterRefill = refill === 'เติม' ? parseFloat(afterRefillInput.value) : null;
+        const condition = document.querySelector('input[name="tank-condition"]:checked').value;
+        const inspector = document.getElementById('inspector-name').value.trim();
+
+        if (!tankId || !datetime || isNaN(threshold) || isNaN(measured) || !inspector) {
+          formError.textContent = 'กรุณากรอกข้อมูลที่มีเครื่องหมาย * ให้ครบถ้วน';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        if (refill === 'เติม' && isNaN(afterRefill)) {
+          formError.textContent = 'กรุณาระบุระดับหลังเติมไนโตรเจนเหลว (นิ้ว)';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        const entry = {
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          tankId,
+          datetime,
+          threshold,
+          measured,
+          refill,
+          afterRefill,
+          condition,
+          inspector
+        };
+
+        records.push(entry);
+        saveRecords();
+
+        // Sync report month to the entry's month
+        reportMonthInput.value = datetime.slice(0, 7);
+
+        formSuccess.textContent = `บันทึกข้อมูล ${tankId} (${measured} นิ้ว) เรียบร้อยแล้ว`;
+        formSuccess.classList.remove('hidden');
+
+        measuredInput.value = '';
+        afterRefillInput.value = '';
+        document.querySelector('input[name="refill-status"][value="ไม่เติม"]').checked = true;
+        afterRefillField.classList.add('hidden');
+        document.querySelector('input[name="tank-condition"][value="ปกติ"]').checked = true;
+        abnormalAlert.classList.add('hidden');
+        measureDtInput.value = getLocalDateTimeValue();
+        updateLevelEval();
+      });
+
+      // QR Code Generation
+      const qrTankInput = document.getElementById('qr-tank-select');
+      const qrBaseUrlInput = document.getElementById('qr-base-url');
+      const stickerTankTitle = document.getElementById('sticker-tank-title');
+      const qrOutput = document.getElementById('qr-output');
+      const qrUrlText = document.getElementById('qr-url-text');
+
+      // Initialize default base URL cleanly
+      const cleanBase = window.location.href.split('?')[0].split('#')[0];
+      qrBaseUrlInput.value = cleanBase.startsWith('http') ? cleanBase : 'about:invalid#zPythonSafez';
+
+      function getTargetQRUrl() {
+        const base = qrBaseUrlInput.value.trim() || 'about:invalid#zPythonSafez';
+        const tank = qrTankInput.value.trim() || 'Tank 01';
+        const separator = base.includes('?') ? '&' : '?';
+        return `${base}${separator}tank=${encodeURIComponent(tank)}`;
+      }
+
+      function renderQRCode() {
+        const tank = qrTankInput.value.trim() || 'Tank 01';
+        const targetUrl = getTargetQRUrl();
+        stickerTankTitle.textContent = tank;
+        qrUrlText.textContent = targetUrl;
+
+        qrOutput.innerHTML = '';
+        if (typeof qrcode !== 'undefined') {
+          try {
+            const qr = qrcode(0, 'M');
+            qr.addData(targetUrl);
+            qr.make();
+            qrOutput.innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
+          } catch (err) {
+            qrOutput.innerHTML = '<div style="padding:20px;font-size:13px;color:#475569;">ไม่สามารถสร้าง QR Code ได้ (URL ยาวเกินไป)</div>';
+          }
+        } else {
+          qrOutput.innerHTML = '<div style="padding:20px;font-size:13px;color:#475569;">ไม่สามารถโหลดตัวสร้าง QR Code ได้ในขณะนี้</div>';
+        }
+      }
+
+      qrTankInput.addEventListener('input', renderQRCode);
+      qrBaseUrlInput.addEventListener('input', renderQRCode);
+
+      document.getElementById('simulate-scan-btn').addEventListener('click', () => {
+        const tank = qrTankInput.value.trim() || 'Tank 01';
+        openFromScan(tank);
+      });
+
+      function openFromScan(tankName) {
+        setTankValue(tankName);
+        const banner = document.getElementById('scanned-banner');
+        document.getElementById('scanned-tank-label').textContent = tankName;
+        banner.classList.remove('hidden');
+        switchTab('form');
+        measuredInput.focus();
+      }
+
+      // Check URL parameter on load (?tank=...)
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramTank = urlParams.get('tank');
+      if (paramTank) {
+        openFromScan(paramTank);
+      }
+
+      // Report Rendering
+      const labNameInput = document.getElementById('lab-name-input');
+      const docLabName = document.getElementById('doc-lab-name');
+      const docMonthLabel = document.getElementById('doc-month-label');
+      const reportEmpty = document.getElementById('report-empty');
+      const reportTableWrap = document.getElementById('report-table-wrap');
+      const reportTbody = document.getElementById('report-tbody');
+      const copyFeedback = document.getElementById('copy-feedback');
+
+      const THAI_MONTHS = [
+        'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+      ];
+
+      function formatThaiMonth(ym) {
+        if (!ym || !ym.includes('-')) return '-';
+        const [y, m] = ym.split('-');
+        const monthIdx = parseInt(m, 10) - 1;
+        const thaiYear = parseInt(y, 10) + 543;
+        return `${THAI_MONTHS[monthIdx] || m} ${thaiYear}`;
+      }
+
+      function formatThaiDateTime(dtStr) {
+        if (!dtStr) return '-';
+        const d = new Date(dtStr);
+        if (isNaN(d.getTime())) return dtStr;
+        const pad = n => String(n).padStart(2, '0');
+        const thaiYear = d.getFullYear() + 543;
+        return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${thaiYear} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getFilteredRecords() {
+        const selectedMonth = reportMonthInput.value;
+        return records
+          .filter(r => r.datetime && r.datetime.startsWith(selectedMonth))
+          .sort((a, b) => a.datetime.localeCompare(b.datetime));
+      }
+
+      function renderReport() {
+        docLabName.textContent = labNameInput.value.trim() || '................................................';
+        docMonthLabel.textContent = formatThaiMonth(reportMonthInput.value);
+
+        const filtered = getFilteredRecords();
+        document.getElementById('stat-total').textContent = filtered.length;
+        document.getElementById('stat-refills').textContent = filtered.filter(r => r.refill === 'เติม').length;
+        document.getElementById('stat-below').textContent = filtered.filter(r => r.measured < r.threshold).length;
+        document.getElementById('stat-abnormal').textContent = filtered.filter(r => r.condition === 'ผิดปกติ').length;
+
+        if (filtered.length === 0) {
+          reportEmpty.classList.remove('hidden');
+          reportTableWrap.classList.add('hidden');
+          reportTbody.innerHTML = '';
+          return;
+        }
+
+        reportEmpty.classList.add('hidden');
+        reportTableWrap.classList.remove('hidden');
+
+        reportTbody.innerHTML = filtered.map((r, idx) => {
+          const isBelow = r.measured < r.threshold;
+          const levelBadge = isBelow
+            ? `<span class="badge badge-danger">${r.measured}</span>`
+            : `<span class="badge badge-ok">${r.measured}</span>`;
+          const condBadge = r.condition === 'ผิดปกติ'
+            ? `<span class="badge badge-danger">ผิดปกติ</span>`
+            : `<span class="badge badge-ok">ปกติ</span>`;
+          const afterVal = r.refill === 'เติม' && r.afterRefill !== null ? r.afterRefill : '—';
+
+          return `
+            <tr>
+              <td class="center">${idx + 1}</td>
+              <td>${escapeHtml(formatThaiDateTime(r.datetime))}</td>
+              <td><strong>${escapeHtml(r.tankId)}</strong></td>
+              <td class="num">${levelBadge}</td>
+              <td class="center">≥ ${r.threshold}</td>
+              <td class="center">${escapeHtml(r.refill)}</td>
+              <td class="num">${afterVal}</td>
+              <td class="center">${condBadge}</td>
+              <td>${escapeHtml(r.inspector)}</td>
+              <td class="center">
+                <button type="button" class="delete-row-btn" data-id="${escapeHtml(r.id)}">ลบ</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      reportTbody.addEventListener('click', (e) => {
+        const btn = e.target.closest('.delete-row-btn');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        records = records.filter(r => r.id !== id);
+        saveRecords();
+        renderReport();
+      });
+
+      reportMonthInput.addEventListener('change', renderReport);
+      labNameInput.addEventListener('input', () => {
+        docLabName.textContent = labNameInput.value.trim() || '................................................';
+      });
+
+      // Copy summary text
+      document.getElementById('copy-summary-btn').addEventListener('click', async () => {
+        copyFeedback.classList.add('hidden');
+        const filtered = getFilteredRecords();
+        const monthText = formatThaiMonth(reportMonthInput.value);
+        const labText = labNameInput.value.trim() || '-';
+        const notes = document.getElementById('report-notes').value.trim() || '-';
+        const reviewer = document.getElementById('reviewer-name').value.trim() || '-';
+
+        const lines = [
+          `แบบบันทึกการวัดระดับไนโตรเจนเหลวในถังเก็บตัวอ่อนแช่แข็ง`,
+          `หน่วยงาน/ห้องปฏิบัติการ: ${labText}`,
+          `ประจำเดือน: ${monthText}`,
+          `ตรวจวัดทั้งหมด: ${filtered.length} ครั้ง | เติม LN2: ${filtered.filter(r => r.refill === 'เติม').length} ครั้ง | ผิดปกติ: ${filtered.filter(r => r.condition === 'ผิดปกติ').length} ครั้ง`,
+          ``,
+          `ลำดับ | วันที่/เวลา | หมายเลขถัง | ระดับ(นิ้ว) | เกณฑ์(นิ้ว) | การเติม | หลังเติม(นิ้ว) | สภาพถัง | ผู้ตรวจสอบ`
+        ];
+
+        filtered.forEach((r, i) => {
+          const afterVal = r.refill === 'เติม' && r.afterRefill !== null ? r.afterRefill : '-';
+          lines.push(`${i + 1} | ${formatThaiDateTime(r.datetime)} | ${r.tankId} | ${r.measured} | >= ${r.threshold} | ${r.refill} | ${afterVal} | ${r.condition} | ${r.inspector}`);
+        });
+
+        lines.push('', `หมายเหตุ: ${notes}`, `ผู้ทวนสอบ: ${reviewer}`);
+        const text = lines.join('\n');
+
+        try {
+          await navigator.clipboard.writeText(text);
+          copyFeedback.textContent = 'คัดลอกข้อความสรุปประจำเดือนไปยังคลิปบอร์ดแล้ว';
+          copyFeedback.classList.remove('hidden');
+        } catch (err) {
+          copyFeedback.textContent = 'ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาเลือกข้อความในตารางเพื่อคัดลอก';
+          copyFeedback.classList.remove('hidden');
+        }
+      });
+
+      // Initialize
+      loadRecords();
+      renderQRCode();
+      renderReport();
+    })();
+  </script>
+</body>
+</html>
